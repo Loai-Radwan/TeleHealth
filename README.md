@@ -57,3 +57,4 @@ Signed-in users can open `/account` from the shared header to update their name 
 
 Account deletion is handled by a server route and never exposes the Supabase service-role key in the browser. To enable it, set `SUPABASE_SERVICE_ROLE_KEY` in the server's `.env.local` using the service-role secret from Supabase Project Settings → API, then restart the app. Keep this key private and never prefix it with `NEXT_PUBLIC_`. The delete action requires the signed-in session, unpublishes any linked doctor listing, and then deletes that user's Auth account. If the server-only key is absent, deletion is disabled and the page explains the configuration requirement.
 # TeleHealth
+# TeleHealth
