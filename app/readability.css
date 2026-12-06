@@ -1,0 +1,99 @@
+:root {
+  --ink: #17372f;
+  --green: #176747;
+  --muted: #53665c;
+  --paper: #f7f9f7;
+  --line: #d8e2db;
+}
+
+body { color:#18372f; font-size:16px; line-height:1.75; }
+.demo-ribbon { min-height:38px; height:auto; padding:5px 38px; color:#315e48; font-size:12px; }
+.language { color:#175c3d; font-size:13px; }
+.nav { color:#40584d; font-size:14px; gap:22px; }
+.header-cta { color:#294b3b; font-size:13px; padding:8px 13px; }
+.eyebrow,.kicker { color:#216746; font-size:13px; }
+.hero h1 { font-size:clamp(38px,4vw,50px); }
+.hero-copy>p,.facility-band p { color:#52645a; font-size:16px; }
+.trust-row { color:#52645a; font-size:13px; }
+.art-note,.art-rating { color:#40584d; font-size:12px; }
+.art-rating b { font-size:15px; }
+.art-rating small { color:#52645a; font-size:12px; }
+.search-top b { font-size:16px; }
+.search-top small { color:#52645a; font-size:13px; }
+.ai-button { color:#175c3d; font-size:13px; padding:9px 13px; }
+.search-field input,.search-field select { color:#294b3b; font-size:14px; }
+.primary { background:#176747; font-size:14px; padding:12px 17px; }
+.section-head h2,.facility-band h2 { font-size:clamp(23px,2.5vw,30px); }
+.text-link,.filter-toggle { color:#175c3d; font-size:13px; }
+.specialty { min-height:128px; }
+.specialty b { font-size:14px; }
+.specialty small { color:#52645a; font-size:12px; }
+.filters h3 { font-size:15px; }
+.filters label,.filters select { color:#40584d; font-size:13px; }
+.filters select { min-height:40px; }
+.filter-clear { font-size:12px; }
+.provider-count { color:#52645a; font-size:13px; }
+.doctor-card h3 { font-size:15px; }
+.specialty-text { color:#216746; font-size:13px; }
+.rating { color:#765400; font-size:13px; }
+.rating small { color:#52645a; font-size:12px; }
+.registered { color:#245b3c; font-size:11px; padding:4px 7px; }
+.doctor-location,.doctor-bio,.card-foot { color:#52645a; font-size:13px; }
+.book-small { color:#175c3d; font-size:12px; padding:8px 10px; }
+.facility-card b { font-size:13px; }
+.facility-card small { color:#52645a; font-size:12px; }
+.cta h2 { font-size:18px; }
+.cta p { color:#52645a; font-size:13px; }
+footer { color:#52645a; font-size:12px; }
+.admin-fab { color:#175c3d; font-size:13px; padding:10px 14px; }
+.dialog h2 { font-size:24px; }
+.dialog-intro { color:#52645a; font-size:14px; }
+.form label { color:#40584d; font-size:13px; }
+.form input,.form select,.form textarea { color:#243f33; font-size:14px; min-height:44px; }
+.form textarea { min-height:80px; }
+.safety,.map-safety { color:#52645a; font-size:12px; line-height:1.75; }
+.assistant-chat { min-height:250px; }
+.bubble { font-size:13px; }
+.bubble.notice { color:#40584d; font-size:12px; }
+.ai-result { color:#294b3b; font-size:13px; }
+.admin-head h2 { font-size:21px; }
+.admin-head p { color:#52645a; font-size:13px; }
+.admin-tabs button { color:#40584d; font-size:13px; }
+.stats span { color:#52645a; font-size:12px; }
+.table-wrap table { font-size:12px; }
+th { color:#40584d; }
+td { color:#40584d; }
+td b { color:#243f33; font-size:13px; }
+td small { color:#52645a; font-size:11px; }
+.status,.action { font-size:11px; }
+.notice { color:#655a3f; font-size:12px; }
+.toast { font-size:13px; }
+
+.care-content>h1 { font-size:clamp(28px,4vw,36px); }
+.care-header nav { color:#40584d; font-size:14px; }
+.ai-urgent { color:#713d2b; font-size:14px; }
+.ai-step h2,.ai-guidance-result h2,.reviews h2 { font-size:21px; }
+.ai-topic-grid button,.ai-details { color:#294b3b; font-size:14px; }
+.ai-details textarea { color:#243f33; font:inherit; }
+.ai-guidance-result p { color:#40584d; font-size:15px; }
+.ai-doctor { color:#245b3c; font-size:14px; }
+.ai-doctor span { color:#52645a; }
+.doctor-profile p,.review-card p { color:#40584d; font-size:14px; }
+.profile-rating span,.review-head,.review-card small { color:#52645a; font-size:12px; }
+.auth-switch button { color:#40584d; font-size:14px; }
+.auth-message { color:#694b28; font-size:14px; }
+
+input::placeholder,textarea::placeholder { color:#68786e; opacity:1; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #176747; outline-offset:3px; }
+
+@media(max-width:640px) {
+  body { font-size:15px; }
+  .hero h1 { font-size:36px; }
+  .hero-copy>p { font-size:15px; }
+  .specialty b { font-size:13px; }
+  .cta h2 { font-size:15px; }
+  .cta p { font-size:12px; }
+  .nav { gap:12px; }
+  .care-header nav { font-size:12px; }
+  .care-content>h1 { font-size:27px; }
+}

@@ -1,0 +1,57 @@
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soft-pop {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.025); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.hero-copy { animation: rise-in .55s both; }
+.hero-art { animation: rise-in .65s .08s both; }
+.search-box { animation: rise-in .55s .14s both; }
+.art-disc { animation: breathe 8s ease-in-out infinite; }
+.art-note { animation: drift 5s ease-in-out infinite; }
+.art-rating { animation: drift 5.5s .4s ease-in-out infinite; }
+.hero-photo { position:absolute; inset:4px 7% 0; overflow:hidden; border-radius:47% 47% 12px 12px; background:#e5eee6; box-shadow:0 18px 44px #29493a18; }
+.hero-photo img { object-fit:cover; object-position:center 34%; }
+.photo-shade { position:absolute; inset:45% 0 0; background:linear-gradient(180deg,transparent 20%,#183b3320); pointer-events:none; }
+.overlay { animation: soft-pop .16s ease-out both; }
+.dialog { animation: soft-pop .22s cubic-bezier(.2,.8,.2,1) both; }
+.toast { animation: toast-in .2s ease-out both; }
+.doctor-card, .specialty, .facility-card, .primary, .book-small, .header-cta, .filter-toggle, .admin-fab { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+.book-small:hover, .filter-toggle:hover, .header-cta:hover { transform: translateY(-1px); box-shadow: 0 5px 15px #274c3b12; }
+.admin-fab:hover { transform: translateY(-2px); box-shadow: 0 9px 24px #284c3a1d; }
+.reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-on-scroll.is-visible.doctor-card:hover, .reveal-on-scroll.is-visible.specialty:hover, .reveal-on-scroll.is-visible.facility-card:hover { transform: translateY(-3px); }
+.assistant-examples { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:9px; color:#849188; font-size:8px; }
+.assistant-examples button { border:1px solid #e3ece5; background:#f7faf7; color:#538169; border-radius:14px; padding:5px 8px; font-size:8px; }
+.assistant-examples button:hover { background:#eaf4ed; border-color:#c8ddcf; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #75b695; outline-offset: 3px; }
+button:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

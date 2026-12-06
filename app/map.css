@@ -1,0 +1,26 @@
+.map-section { padding-bottom: 28px; }
+.map-section .section-head { gap: 20px; align-items: center; }
+.map-copy { max-width: 620px; margin: 7px 0 0; color: #7f8c85; font-size: 11px; }
+.map-legend { display: flex; gap: 14px; flex-wrap: wrap; color: #718078; font-size: 9px; }
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pin-verified, .pin-approximate { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #36a879; box-shadow: 0 0 0 3px #36a87922; }
+.pin-approximate { background: #aab6af; box-shadow: 0 0 0 3px #aab6af33; }
+.clinic-map-wrap { position: relative; height: 380px; overflow: hidden; border: 1px solid #dfe9e2; border-radius: 13px; background: #edf3ee; box-shadow: 0 14px 40px #284b3a0b; isolation: isolate; }
+.clinic-map { width: 100%; height: 100%; z-index: 0; font-family: var(--font); }
+.clinic-map .leaflet-control-attribution { font-size: 9px; }
+.clinic-map .leaflet-popup-content-wrapper { border-radius: 10px; }
+.clinic-map .leaflet-popup-content { margin: 11px 14px; }
+.map-popup { display: flex; flex-direction: column; gap: 3px; min-width: 145px; color: #52665a; font-size: 11px; }
+.map-popup b { color: #234b3d; font-size: 12px; }
+.map-popup small { color: #42866a; font-size: 9px; }
+.map-empty { position: absolute; left: 50%; top: 50%; z-index: 500; width: max-content; max-width: calc(100% - 32px); transform: translate(-50%, -50%); border: 1px solid #dfe9e2; border-radius: 10px; padding: 11px 15px; background: #ffffffed; box-shadow: 0 8px 26px #284b3a16; color: #60746a; text-align: center; font-size: 10px; pointer-events: none; }
+.map-loading { height: 380px; display: grid; place-items: center; border: 1px solid #dfe9e2; border-radius: 13px; background: #edf3ee; color: #75877d; font-size: 11px; }
+.map-safety { margin: 8px 2px 0; color: #87938d; font-size: 9px; }
+.secondary-location { align-self: flex-start; border: 1px solid #dce9df; border-radius: 8px; padding: 8px 11px; background: #f3f8f4; color: #4e8568; font-size: 10px; }
+.secondary-location:hover { background: #eaf4ec; }
+.status.approved { background: #eaf5ec; color: #43805b; }
+@media (max-width: 640px) {
+  .map-section .section-head { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .clinic-map-wrap, .map-loading { height: 310px; }
+  .map-legend { gap: 9px; }
+}
