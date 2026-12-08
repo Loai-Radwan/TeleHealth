@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useLanguage } from "./language-provider";
 
@@ -13,6 +13,8 @@ export default function SiteHeader() {
   const [role, setRole] = useState<Role | null>(null);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
   const [darkMode, setDarkMode] = useState(false);
   const [fontScale, setFontScale] = useState(0);
   const [settingsReady, setSettingsReady] = useState(false);
@@ -28,6 +30,22 @@ export default function SiteHeader() {
     document.documentElement.style.fontSize = size ? `${18 + size * 2}px` : "";
     document.documentElement.style.zoom = ["100%", "110%", "120%"][size];
   }, []);
+
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!profileMenuRef.current?.contains(event.target as Node)) setProfileMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [profileMenuOpen]);
   useEffect(() => {
     if (!settingsReady) return;
     document.body.classList.toggle("dark", darkMode);
@@ -72,16 +90,26 @@ export default function SiteHeader() {
   const clinics = messages.facilities;
   const guide = messages.guide;
   const join = messages.joinDoctor;
-  const account = role === "admin" ? (messages.adminDashboard) : role === "provider" ? (messages.doctorDashboard) : (messages.myAccount);
+  const dashboardLabel = role === "admin" ? (en ? "Personal dashboard" : "لوحة الاستخدام الشخصي") : role === "provider" ? (messages.doctorDashboard) : (en ? "Dashboard" : "لوحة التحكم");
 
   return <header className="header site-header">
+    {!loading && userId && <div className="header-profile-menu" ref={profileMenuRef}>
+      <button className="header-profile-toggle" type="button" aria-label={en ? "Open account menu" : "فتح قائمة الحساب"} aria-haspopup="menu" aria-expanded={profileMenuOpen} onClick={() => setProfileMenuOpen((open) => !open)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+      </button>
+      {profileMenuOpen && <div className="header-profile-dropdown" role="menu">
+        <Link role="menuitem" href="/account" onClick={() => setProfileMenuOpen(false)}>{en ? "My account" : "حسابي"}</Link>
+        <Link role="menuitem" href="/dashboard" onClick={() => setProfileMenuOpen(false)}>{dashboardLabel}</Link>
+        {role === "admin" && <Link role="menuitem" href="/admin" onClick={() => setProfileMenuOpen(false)}>{en ? "Admin dashboard" : "لوحة الإدارة"}</Link>}
+        <button role="menuitem" type="button" onClick={() => void signOut()}>{messages.signOut}</button>
+      </div>}
+    </div>}
     <Link className="brand" href="/"><span className="brand-mark">✳</span><span>TELE<span className="brand-light">HEALTH</span></span></Link>
     <button className="mobile-menu" aria-label={en ? "Menu" : "القائمة"} aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>☰</button>
     <div className="site-appearance-controls"><button className="appearance-button" aria-label={messages.increaseText} onClick={() => setFontScale((fontScale + 1) % 3)}>{fontScale === 2 ? "A↺" : fontScale === 1 ? "A++" : "A+"}</button><button className="appearance-button" aria-label={messages.toggleTheme} aria-pressed={darkMode} onClick={() => setDarkMode(v => !v)}>◐</button><button className="appearance-button" onClick={() => setLang(lang === "ar" ? "en" : "ar")}>{messages.language}</button></div>
     <nav className={`nav ${menuOpen ? "open" : ""}`} aria-label={en ? "Main navigation" : "التنقل الرئيسي"}>
       <Link href="/" onClick={() => setMenuOpen(false)}>{home}</Link><Link href="/#doctors" onClick={() => setMenuOpen(false)}>{doctors}</Link><Link href="/#facilities" onClick={() => setMenuOpen(false)}>{clinics}</Link><Link href="/ai" onClick={() => setMenuOpen(false)}>{guide}</Link>
-      {userId && role === "provider" && <Link href="/join" onClick={() => setMenuOpen(false)}>{en ? "Provider profile" : "ملف مقدم الرعاية"}</Link>}{userId && role === "admin" && <Link href="/admin" onClick={() => setMenuOpen(false)}>{messages.managePlatform}</Link>}
-      {!userId && <Link className="header-cta" href="/join" onClick={() => setMenuOpen(false)}>{join}</Link>}{!loading && !userId && <Link className="header-cta" href="/auth" onClick={() => setMenuOpen(false)}>{messages.signIn}</Link>}{!loading && userId && <Link className="header-cta" href="/dashboard" onClick={() => setMenuOpen(false)}>{account}</Link>}{!loading && userId && <Link className="header-account-link" href="/account" onClick={() => setMenuOpen(false)}>{en ? "Profile" : "الملف الشخصي"}</Link>}{!loading && userId && <button className="header-cta" onClick={() => void signOut()}>{messages.signOut}</button>}
+      {!userId && <Link className="header-cta" href="/join" onClick={() => setMenuOpen(false)}>{join}</Link>}{!loading && !userId && <Link className="header-cta" href="/auth" onClick={() => setMenuOpen(false)}>{messages.signIn}</Link>}
     </nav>
   </header>;
 }

@@ -34,6 +34,7 @@ export default function DoctorProfilePage() {
   const [bookingBusy, setBookingBusy] = useState(false);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [eligibleVisits, setEligibleVisits] = useState<EligibleVisit[]>([]);
+  const [hasCompletedVisits, setHasCompletedVisits] = useState(false);
   const [selectedVisit, setSelectedVisit] = useState("");
   const [reviewerName, setReviewerName] = useState("");
   const [rating, setRating] = useState(5);
@@ -66,19 +67,21 @@ export default function DoctorProfilePage() {
         setSignedIn(Boolean(user));
         if (user) {
           const [profile, appointments, ownReviews] = await Promise.all([
-            db.from("profiles").select("full_name,role").eq("id", user.id).maybeSingle(),
+            db.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
             db.from("appointments").select("id,preferred_date").eq("patient_id", user.id).eq("doctor_id", id).eq("status", "done").order("preferred_date", { ascending: false }),
             db.from("reviews").select("appointment_id").eq("patient_id", user.id).eq("doctor_id", id),
           ]);
           if (!active) return;
-          if (profile.data?.role === "patient") {
-            setReviewerName(profile.data.full_name ?? "");
-            if (!appointments.error && !ownReviews.error) {
-              const alreadyReviewed = new Set((ownReviews.data ?? []).map((review) => review.appointment_id));
-              const eligible = (appointments.data ?? []).filter((visit) => !alreadyReviewed.has(visit.id)) as EligibleVisit[];
-              setEligibleVisits(eligible);
-              setSelectedVisit(eligible[0]?.id ?? "");
-            }
+          if (profile.error || appointments.error || ownReviews.error) {
+            setReviewError(tx("تعذر تحميل المواعيد المكتملة للتقييم. تحقق من سياسات مراجعات Supabase.", "Could not load completed visits for review. Check the Supabase review policies."));
+          } else {
+            setReviewerName(profile.data?.full_name ?? "");
+            const completedVisits = appointments.data ?? [];
+            setHasCompletedVisits(completedVisits.length > 0);
+            const alreadyReviewed = new Set((ownReviews.data ?? []).map((review) => review.appointment_id));
+            const eligible = completedVisits.filter((visit) => !alreadyReviewed.has(visit.id)) as EligibleVisit[];
+            setEligibleVisits(eligible);
+            setSelectedVisit(eligible[0]?.id ?? "");
           }
         }
         setIsLive(true);
@@ -86,7 +89,14 @@ export default function DoctorProfilePage() {
       setLoading(false);
     }
     void load();
-    return () => { active = false; };
+    const refreshWhenReturning = () => { if (document.visibilityState === "visible") void load(); };
+    window.addEventListener("focus", refreshWhenReturning);
+    document.addEventListener("visibilitychange", refreshWhenReturning);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refreshWhenReturning);
+      document.removeEventListener("visibilitychange", refreshWhenReturning);
+    };
   }, [id]);
 
   async function requestAppointment(event: FormEvent<HTMLFormElement>) {
@@ -162,13 +172,13 @@ export default function DoctorProfilePage() {
             <h3>{tx("شارك تجربتك", "Share your experience")}</h3>
             {reviewSent && <p className="review-success" role="status">{tx("شكراً لك، تم نشر تقييمك.", "Thank you. Your review has been published.")}</p>}
             {reviewError && <p className="review-error" role="alert">{reviewError}</p>}
-            {!signedIn ? <p>{tx("سجّل الدخول كمريض لتقييم الطبيب بعد موعد مكتمل.", "Sign in as a patient to review this doctor after a completed appointment.")} <Link href="/auth" className="text-link">{tx("تسجيل الدخول", "Sign in")}</Link></p> : eligibleVisits.length > 0 ? <form className="form review-form" onSubmit={submitReview}>
+            {!signedIn ? <p>{tx("سجّل الدخول لتقييم الطبيب بعد موعد مكتمل.", "Sign in to review this doctor after a completed appointment.")} <Link href="/auth" className="text-link">{tx("تسجيل الدخول", "Sign in")}</Link></p> : eligibleVisits.length > 0 ? <form className="form review-form" onSubmit={submitReview}>
               <label>{tx("اسم العرض", "Display name")}<input value={reviewerName} onChange={(event) => setReviewerName(event.target.value)} required maxLength={100} /></label>
               <label>{tx("الموعد المكتمل", "Completed appointment")}<select value={selectedVisit} onChange={(event) => setSelectedVisit(event.target.value)} required>{eligibleVisits.map((visit) => <option value={visit.id} key={visit.id}>{dateText(visit.preferred_date)}</option>)}</select></label>
               <fieldset className="review-rating"><legend>{tx("تقييمك", "Your rating")}</legend><div role="radiogroup" aria-label={tx("التقييم من خمس نجوم", "Rating out of five stars")}>{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" role="radio" aria-checked={rating === value} aria-label={value + " / 5"} className={value <= rating ? "star-active" : ""} onClick={() => setRating(value)}>★</button>)}</div></fieldset>
               <label>{tx("تعليقك", "Your comment")}<textarea value={comment} onChange={(event) => setComment(event.target.value)} minLength={3} maxLength={1200} rows={4} required /></label>
               <button className="primary" disabled={reviewBusy || !selectedVisit}>{reviewBusy ? tx("جارٍ النشر…", "Publishing…") : tx("نشر التقييم", "Post review")} {en ? "→" : "←"}</button>
-            </form> : <p>{tx("يمكنك التقييم بعد أن يحدد الطبيب حالة موعدك كمكتمل.", "You can leave a review after the doctor marks your appointment complete.")}</p>}
+            </form> : <p>{hasCompletedVisits ? tx("لقد أرسلت تقييماً لكل مواعيدك المكتملة مع هذا الطبيب.", "You have already reviewed all completed appointments with this doctor.") : tx("يمكنك التقييم بعد أن يحدد الطبيب حالة موعدك كمكتمل.", "You can leave a review after the doctor marks your appointment complete.")}</p>}
           </div>
         </section>
       </>}

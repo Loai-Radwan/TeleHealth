@@ -106,8 +106,12 @@ export default function AdminWorkspace() {
       if (doctor.error || !doctor.data) { setError(doctor.error?.message ?? tx("تعذر نشر الطبيب.", "Could not publish the doctor.")); setBusy(""); return; }
       const service = await db.from("services").upsert({ doctor_id: doctor.data.id, service_type: "clinic", active: true }, { onConflict: "doctor_id,service_type" });
       if (service.error) { setError(service.error.message); setBusy(""); return; }
-      const promoted = await db.from("profiles").update({ role: "provider" }).eq("id", application.user_id).select("id").single();
-      if (promoted.error || !promoted.data) { setError(promoted.error?.message ?? tx("تعذر تفعيل لوحة الطبيب. راجع ربط الحساب ثم أعد المحاولة.", "Could not activate the doctor dashboard. Check the account link and try again.")); setBusy(""); return; }
+      const linkedProfile = await db.from("profiles").select("role").eq("id", application.user_id).maybeSingle();
+      if (linkedProfile.error) { setError(linkedProfile.error.message); setBusy(""); return; }
+      if (linkedProfile.data?.role !== "admin") {
+        const promoted = await db.from("profiles").update({ role: "provider" }).eq("id", application.user_id).select("id").single();
+        if (promoted.error || !promoted.data) { setError(promoted.error?.message ?? tx("تعذر تفعيل لوحة الطبيب. راجع ربط الحساب ثم أعد المحاولة.", "Could not activate the doctor dashboard. Check the account link and try again.")); setBusy(""); return; }
+      }
     }
     const result = await db.from("doctor_applications").update({ status: approve ? "approved" : "declined", reviewed_at: new Date().toISOString() }).eq("id", application.id);
     setBusy("");

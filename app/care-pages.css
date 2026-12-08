@@ -104,8 +104,17 @@
 .account-danger-zone { border-color:#f0d5d2; }
 .account-danger-zone p { color:#8a625e; line-height:1.8; }
 .delete-confirm-label { max-width:340px; margin:14px 0; }
-.header-account-link { color:inherit; text-decoration:none; font:inherit; }
-.header-account-link:hover { color:#2e8a6c; }
+.header-profile-menu { position:absolute; left:max(calc((100% - 1160px)/2),28px); top:50%; transform:translateY(-50%); z-index:35; }
+.header-profile-toggle { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--green); }
+.header-profile-toggle:hover,.header-profile-toggle[aria-expanded="true"] { border-color:var(--green); background:var(--soft); }
+.header-profile-toggle svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.header-profile-dropdown { position:absolute; left:0; top:calc(100% + 12px); display:grid; width:230px; padding:7px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); box-shadow:0 16px 38px #123c3220; }
+.header-profile-dropdown a,.header-profile-dropdown button { display:block; padding:11px 12px; border:0; border-radius:9px; background:transparent; color:inherit; text-align:start; text-decoration:none; font:inherit; cursor:pointer; }
+.header-profile-dropdown a:hover,.header-profile-dropdown button:hover { background:var(--soft); color:var(--green); }
+.header-profile-dropdown a:focus-visible,.header-profile-dropdown button:focus-visible,.header-profile-toggle:focus-visible { outline:3px solid #e8a334; outline-offset:2px; }
+.site-header:has(.header-profile-menu) { padding-left:calc(max(calc((100% - 1160px)/2), 28px) + 58px); }
+body.dark .header-profile-dropdown { border-color:var(--line); background:var(--surface); color:var(--ink); box-shadow:0 16px 38px #0005; }
+@media(max-width:640px){.site-header:has(.header-profile-menu){padding-left:60px}.header-profile-menu{left:12px}.header-profile-toggle{width:38px;height:38px}.header-profile-dropdown{width:min(230px,calc(100vw - 24px))}}
 .auth-forgot { align-self:flex-start; padding:2px 0 8px; border:0; background:transparent; color:#286849; font:inherit; text-decoration:underline; cursor:pointer; }
 .auth-forgot:disabled { opacity:.6; cursor:wait; }
 body.dark .account-card { background:#1b2c27; border-color:#30453c; color:#e7eee9; }

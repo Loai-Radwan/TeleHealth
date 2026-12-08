@@ -12,7 +12,7 @@ const emergencies = ["severe chest pain","crushing chest pain","trouble breathin
 function norm(s: string) { return s.toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu," ").trim(); }
 function mentions(context: string, value: string) {
   const c=norm(context),v=norm(value); if(!v||!c)return false; if(c.includes(v))return true;
-  const aliases:Record<string,string[]>={"united kingdom":["uk","britain","england"],"united states":["usa","us","america"],"sanaa":["sana a","صنعاء"],"yemen":["اليمن"]};
+  const aliases:Record<string,string[]>={"united kingdom":["uk","britain","england"],"united states":["usa","us","america"],"sanaa":["sana a","صنعاء"],"sana a":["sanaa","صنعاء"],"صنعاء":["sanaa","sana a"],"yemen":["اليمن"]};
   return [v,...(aliases[v]??[])].map(norm).some(x=>x&&c.includes(x));
 }
 function isYemen(s:string){const v=norm(s);return v.includes("yemen")||v.includes("اليمن");}
@@ -20,7 +20,7 @@ function modeMentioned(context:string,mode:string){const c=norm(context);return 
 function locationMatch(d:Doctor,city:string){
  const c=norm(city), places=[norm(d.city),norm(d.area)];
  if(places.some(p=>p&&(p.includes(c)||c.includes(p))))return true;
- const aliases:Record<string,string[]>={"sanaa":["sana a","صنعاء"],"taiz":["تعز"],"ibb":["اب","إب"],"aden":["عدن"],"صنعاء":["sanaa","sana a"],"تعز":["taiz"],"عدن":["aden"]};
+ const aliases:Record<string,string[]>={"sanaa":["sana a","صنعاء"],"sana a":["sanaa","صنعاء"],"taiz":["تعز"],"ibb":["اب","إب"],"aden":["عدن"],"صنعاء":["sanaa","sana a"],"تعز":["taiz"],"عدن":["aden"]};
  return (aliases[c]??[]).map(norm).some(a=>places.some(p=>p.includes(a)));
 }
 function allow(key:string){const now=Date.now(),recent=(buckets.get(key)??[]).filter(t=>now-t<60000);if(recent.length>=12){buckets.set(key,recent);return false;}recent.push(now);buckets.set(key,recent);if(buckets.size>2000)for(const [k,v]of buckets)if(!v.length||now-v[v.length-1]>60000)buckets.delete(k);return true;}
